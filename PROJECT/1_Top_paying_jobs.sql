@@ -11,9 +11,11 @@ SELECT
     job_location,
     job_schedule_type,
     salary_year_avg,
-    job_Posted_date :: DATE
+    job_Posted_date :: DATE,
+    name as company_name
 FROM
-    job_postings_fact ASjpf
+    job_postings_fact AS jpf
+LEFT JOIN company_dim ON jpf.company_id = company_dim.company_id    
 WHERE
     job_title_short = 'Data Analyst' AND
     salary_year_avg IS NOT NULL AND
